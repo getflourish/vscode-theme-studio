@@ -1,0 +1,40 @@
+{
+  "name": "vscode-theme-beam",
+  "displayName": "Theme Beam",
+  "description": "Live VS Code theme from Theme Studio via Token Beam (wss://tokenbeam.dev).",
+  "version": "0.1.0",
+  "publisher": "digitalstation",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Themes"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "themeBeam.connect",
+        "title": "Theme Beam: Connect with session token…"
+      },
+      {
+        "command": "themeBeam.disconnect",
+        "title": "Theme Beam: Disconnect and restore editor colors"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "esbuild src/extension.ts --bundle --platform=node --target=node18 --external:vscode --outfile=out/extension.js --format=cjs",
+    "watch": "npm run compile -- --watch",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "token-beam": "^1.9.0"
+  }
+}
